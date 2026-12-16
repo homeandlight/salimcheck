@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>살림체크 | 오늘의 특가 · 꿀템</title>
+<meta name="description" content="5년 차 셀러가 직접 고른 오늘의 특가·꿀템 5선. 매일 갱신되는 쿠팡·토스쇼핑 핫딜만 모았습니다.">
+<meta name="theme-color" content="#FCF8F3">
+<link rel="canonical" href="https://homeandlight.github.io/salimcheck/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="살림체크">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="살림체크 | 오늘의 특가 · 꿀템">
+<meta property="og:description" content="5년 차 셀러가 고른 오늘의 특가 5선. 매일 갱신되는 쿠팡·토스쇼핑 핫딜.">
+<meta property="og:url" content="https://homeandlight.github.io/salimcheck/">
+<meta property="og:image" content="https://homeandlight.github.io/salimcheck/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="살림체크 | 오늘의 특가 · 꿀템">
+<meta name="twitter:description" content="5년 차 셀러가 고른 오늘의 특가 5선. 매일 갱신되는 쿠팡·토스쇼핑 핫딜.">
+<meta name="twitter:image" content="https://homeandlight.github.io/salimcheck/og-image.png">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<style>
+:root{
+  --bg:#FCF8F3;
+  --card:#FFFFFF;
+  --ink:#14161A;
+  --muted:#6B6F76;
+  --line:#ECE5D9;
+  --blue:#0B3CD2;
+  --blue-deep:#0339D1;
+  --blue-soft:#EEF2FF;
+  --coupang:#D5232B;
+  --coupang-soft:#FDECEC;
+  --toss:#1B64DA;
+  --toss-soft:#E8F1FF;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(20,22,26,.04), 0 8px 24px rgba(20,22,26,.05);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:16px;
+  line-height:1.5;
+  word-break:keep-all;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+button{font:inherit}
+.wrap{
+  max-width:540px;
+  margin:0 auto;
+  padding:18px 16px calc(28px + env(safe-area-inset-bottom));
+}
+
+/* ── 헤더 ───────────────────────── */
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:4px 2px 14px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  min-width:0;
+}
+.logo{
+  flex:none;
+  width:40px;
+  height:40px;
+  color:var(--blue-deep);
+}
+.logo svg{display:block;width:100%;height:100%}
+.brandtext{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brandtext strong{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.brandtext span{font-size:12.5px;font-weight:600;color:var(--blue-deep);letter-spacing:.01em;margin-top:2px}
+.tagline{
+  margin:0;
+  flex:none;
+  text-align:right;
+  font-size:11.5px;
+  line-height:1.4;
+  color:var(--muted);
+  font-weight:500;
+}
+.tagline b{display:block;color:var(--ink);font-weight:700;font-size:12px}
+
+/* ── 대가성 문구 (최상단 고정) ───── */
+.disclosure{
+  display:flex;
+  gap:8px;
+  align-items:flex-start;
+  margin:0 0 18px;
+  padding:11px 13px;
+  background:var(--blue-soft);
+  border:1px solid #D6DFFF;
+  border-left:4px solid var(--blue);
+  border-radius:12px;
+  font-size:12.5px;
+  line-height:1.55;
+  color:#1E2C5C;
+  font-weight:500;
+}
+.disclosure .info{
+  flex:none;
+  width:16px;
+  height:16px;
+  margin-top:1px;
+  color:var(--blue);
+}
+.disclosure p{margin:0}
+
+/* ── 오늘의 특가 헤더 ───────────── */
+.today-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px;
+  padding:0 2px;
+}
+.today-head h1{
+  margin:0;
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+.today-head h1 .count{color:var(--blue-deep)}
+.today-date{
+  margin:0;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.today-sub{
+  margin:4px 2px 14px;
+  font-size:12.5px;
+  color:var(--muted);
+}
+
+/* ── 특가 카드 ───────────────────── */
+.deals{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:12px;
+}
+.card{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:15px 15px 14px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.card-top{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  height:24px;
+  padding:0 9px;
+  border-radius:7px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.01em;
+  line-height:1;
+}
+.badge-coupang{background:var(--coupang-soft);color:var(--coupang)}
+.badge-toss{background:var(--toss-soft);color:var(--toss)}
+.badge-soon{background:#F1EEE8;color:#8A857B}
+.num{
+  margin-left:auto;
+  font-size:12px;
+  font-weight:700;
+  color:#B4AEA3;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.04em;
+}
+.card-main{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+.thumb{
+  flex:none;
+  width:72px;
+  height:72px;
+  border-radius:12px;
+  background:#F6F1E9;
+  border:1px solid var(--line);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#C4BCAE;
+}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb svg{width:24px;height:24px}
+.info{min-width:0;flex:1}
+.title{
+  margin:0;
+  font-size:16.5px;
+  font-weight:700;
+  line-height:1.38;
+  letter-spacing:-.015em;
+}
+.point{
+  margin:5px 0 0;
+  font-size:13px;
+  line-height:1.45;
+  color:var(--muted);
+}
+.price-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:6px;
+  margin-top:8px;
+}
+.discount{
+  font-size:16px;
+  font-weight:800;
+  color:var(--coupang);
+  letter-spacing:-.01em;
+}
+.price{
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+}
+.price small{font-size:13px;font-weight:700;margin-left:1px}
+.was{
+  font-size:12.5px;
+  color:#9AA0A8;
+  font-variant-numeric:tabular-nums;
+}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  align-self:flex-start;
+  margin-top:8px;
+  padding:4px 8px;
+  border-radius:7px;
+  background:#F5F1E8;
+  border:1px solid #EAE2D2;
+  color:#4A4E56;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.3;
+  letter-spacing:-.01em;
+}
+.cta{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  width:100%;
+  height:46px;
+  margin-top:2px;
+  border:0;
+  border-radius:12px;
+  background:var(--blue);
+  color:#fff;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:-.01em;
+  text-decoration:none;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .08s ease, opacity .15s ease;
+}
+.cta .arrow{font-size:15px;line-height:1;transition:transform .15s ease}
+.cta:active{transform:translateY(1px);opacity:.92}
+@media (hover:hover){
+  .cta:hover{opacity:.93}
+  .cta:hover .arrow{transform:translateX(2px)}
+}
+.cta[disabled]{
+  background:#EFEBE3;
+  color:#969083;
+  cursor:default;
+}
+.cta[disabled] .arrow{display:none}
+
+/* 준비 중 카드 */
+.card.is-soon{
+  background:transparent;
+  border:1.5px dashed #DDD5C6;
+  box-shadow:none;
+}
+.card.is-soon .title{color:#6F6B63}
+.card.is-soon .point{color:#8E887D}
+.card.is-soon .thumb{background:#F3EEE5;border-style:dashed}
+
+/* 불러오기 실패 */
+.load-error{
+  margin:12px 0 0;
+  padding:14px;
+  border-radius:12px;
+  background:#FFF4F2;
+  border:1px solid #FFD8D2;
+  color:#A2302A;
+  font-size:13px;
+  text-align:center;
+}
+
+/* ── 선별 기준 ───────────────────── */
+.criteria{
+  margin:26px 2px 0;
+  padding:16px 16px 14px;
+  border-top:1px solid var(--line);
+}
+.criteria h2{
+  margin:0 0 10px;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.04em;
+  color:var(--blue-deep);
+}
+.criteria ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:7px;
+}
+.criteria li{
+  display:flex;
+  gap:8px;
+  font-size:13px;
+  line-height:1.5;
+  color:#3A3D43;
+}
+.criteria li b{flex:none;color:var(--blue-deep);font-weight:800;font-variant-numeric:tabular-nums}
+
+/* ── 하단 ────────────────────────── */
+footer{margin-top:18px}
+.threads{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  width:100%;
+  min-height:50px;
+  padding:10px 14px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--card);
+  box-shadow:var(--shadow);
+  text-decoration:none;
+  font-size:14.5px;
+  font-weight:700;
+  letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+}
+.threads svg{width:20px;height:20px;color:var(--ink);flex:none}
+.threads span b{color:var(--blue-deep)}
+.threads .go{margin-left:auto;font-size:13px;color:var(--muted);font-weight:600}
+.notice{
+  margin:16px 2px 0;
+  font-size:12px;
+  line-height:1.65;
+  color:#7A7E85;
+}
+.notice p{margin:0 0 7px}
+.notice p:last-child{margin-bottom:0}
+.notice strong{color:#4B4F56;font-weight:700}
+.copy{
+  margin-top:14px;
+  text-align:center;
+  font-size:11.5px;
+  color:#A6A197;
+  letter-spacing:.02em;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="살림체크 홈">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 8H52L59 1" stroke="currentColor" stroke-width="7.5" stroke-linejoin="miter"/>
+          <path d="M8 8V56H56V37" stroke="currentColor" stroke-width="7.5" stroke-linejoin="miter"/>
+          <path d="M21 32L32 44L59 1" stroke="currentColor" stroke-width="7.5" stroke-linejoin="miter"/>
+        </svg>
+      </span>
+      <span class="brandtext">
+        <strong>살림체크</strong>
+        <span>오늘의 특가 · 꿀템</span>
+      </span>
+    </a>
+    <p class="tagline"><b>@salimcheck_kr</b>5년 차 셀러 선별</p>
+  </header>
+
+  <!-- 대가성 문구 (최상단 고정) -->
+  <aside class="disclosure" role="note" aria-label="제휴 활동 고지">
+    <svg class="info" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M10 9.2V14.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="10" cy="6.2" r="1.1" fill="currentColor"/>
+    </svg>
+    <p>이 페이지의 상품 링크는 쿠팡 파트너스 및 토스쇼핑 쉐어링크 제휴 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.</p>
+  </aside>
+
+  <main>
+    <section aria-labelledby="today-title">
+      <div class="today-head">
+        <h1 id="today-title">오늘의 특가 <span class="count" id="today-count">5</span>선</h1>
+        <p class="today-date" id="today-date">불러오는 중…</p>
+      </div>
+      <p class="today-sub" id="today-sub">매일 아침 새로 갱신됩니다. 쿠팡 · 토스쇼핑 핫딜만 골라 담았어요.</p>
+
+      <noscript>
+        <p class="load-error">오늘의 특가 목록을 보려면 자바스크립트를 켜 주세요. 최신 특가는 Threads <b>@salimcheck_kr</b>에서도 확인할 수 있습니다.</p>
+      </noscript>
+
+      <ol class="deals" id="deals" aria-live="polite" aria-busy="true"></ol>
+      <p class="load-error" id="load-error" hidden>오늘의 특가를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>
+    </section>
+
+    <section class="criteria" aria-labelledby="criteria-title">
+      <h2 id="criteria-title">살림체크 선별 기준</h2>
+      <ul>
+        <li><b>01</b><span>5년 차 셀러가 직접 골라 쓸 만한 실속템만</span></li>
+        <li><b>02</b><span>광고비 빠진 진짜 최저가 · 역대가 핫딜 위주</span></li>
+        <li><b>03</b><span>비싼 돈 주고 호구 잡히지 않는 가성비 기준</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <a class="threads" href="https://www.threads.com/@salimcheck_kr" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12.3 21.8c-3.9 0-6.9-1.5-8.7-4.3C1.9 15 1.3 12.4 1.3 12s.6-3 2.3-5.5C5.4 3.7 8.4 2.2 12.3 2.2c4 0 6.9 1.5 8.9 4.6 1.7 2.6 1.9 5.1 2 6.6.2 2.3-.3 4.2-1.4 5.6-1.2 1.5-3 2.4-5.1 2.5-1.9.1-3.6-.5-4.6-1.6-.8.9-1.9 1.6-3.3 1.9-.2 0-.4.1-.5.1l-.3-.1c-.1-.2-.1-.4 0-.6.2-.5.4-1.1.5-1.7-.9-.5-1.7-1.3-2.3-2.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8.6 14.7c1.2 1 3 1.4 4.5 1 1.9-.5 2.8-2 2.6-3.6-.2-1.7-1.8-3.1-4.3-3.1-2.1 0-3.4 1-3.7 1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M10.9 12.4c1.2-.2 2.6.1 3.1 1.1.4.8.2 1.9-.6 2.4-1 .6-2.5.5-3.2-.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span>Threads <b>@salimcheck_kr</b> 바로가기</span>
+      <span class="go">프로필 →</span>
+    </a>
+
+    <div class="notice">
+      <p><strong>공지</strong> · 이 페이지는 쿠팡 파트너스 및 토스쇼핑 쉐어링크 제휴 활동의 일환으로 수수료를 제공받습니다.</p>
+      <p>· 상품 가격·재고·쿠폰·혜택은 판매처 사정에 따라 예고 없이 변동될 수 있으니, 구매 전 꼭 최종 가격을 확인해 주세요.</p>
+      <p>· 상품 관련 문의·AS는 각 판매처에서 진행됩니다. 광고·제휴 문의는 Threads <strong>@salimcheck_kr</strong> DM으로 주세요.</p>
+    </div>
+    <p class="copy">© 살림체크 · 오늘의 특가 · 꿀템</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var SLOT_COUNT = 5;
+  var MALLS = {
+    coupang:  { label: '쿠팡',     cls: 'badge-coupang' },
+    toss:     { label: '토스쇼핑', cls: 'badge-toss' },
+    tossshop: { label: '토스쇼핑', cls: 'badge-toss' }
+  };
+  var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+
+  var dealsEl = document.getElementById('deals');
+  var dateEl = document.getElementById('today-date');
+  var countEl = document.getElementById('today-count');
+  var subEl = document.getElementById('today-sub');
+  var errEl = document.getElementById('load-error');
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function won(v) {
+    var n = Number(String(v).replace(/[^0-9.]/g, ''));
+    if (!isFinite(n) || n <= 0) return String(v);
+    return n.toLocaleString('ko-KR') + '원';
+  }
+
+  function formatDate(iso) {
+    if (!iso) return '';
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso));
+    if (!m) return String(iso);
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return m[1] + '.' + m[2] + '.' + m[3] + ' (' + WEEK[d.getDay()] + ')';
+  }
+
+  function formatTime(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    try {
+      return new Intl.DateTimeFormat('ko-KR', {
+        hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Seoul'
+      }).format(d) + ' 갱신';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function safeUrl(u) {
+    return (typeof u === 'string' && /^https?:\/\//i.test(u.trim())) ? u.trim() : '';
+  }
+
+  function placeholderIcon() {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', 'M5 8h14l-1.2 11H6.2L5 8Zm3.2 0V6.5a3.8 3.8 0 0 1 7.6 0V8');
+    p.setAttribute('stroke', 'currentColor');
+    p.setAttribute('stroke-width', '1.7');
+    p.setAttribute('stroke-linecap', 'round');
+    p.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(p);
+    return svg;
+  }
+
+  function buildMallBadge(item) {
+    var m = String(item.mall || '').toLowerCase();
+    if (m === 'coupang') {
+      return el('span', 'badge badge-coupang', item.isRocket ? '쿠팡 로켓특가' : '쿠팡');
+    }
+    if (m === 'toss' || m === 'tossshop') {
+      return el('span', 'badge badge-toss', '토스쇼핑');
+    }
+    var info = MALLS[m];
+    return el('span', 'badge ' + (info ? info.cls : 'badge-soon'),
+              info ? info.label : (item.mall_label || '특가'));
+  }
+
+  function buildLiveCard(item, idx) {
+    var li = el('li', 'card');
+    var top = el('div', 'card-top');
+    top.appendChild(buildMallBadge(item));
+    top.appendChild(el('span', 'num', String(idx + 1).padStart(2, '0')));
+    li.appendChild(top);
+
+    var main = el('div', 'card-main');
+    var thumb = el('div', 'thumb');
+    var img = safeUrl(item.image);
+    if (img) {
+      var im = document.createElement('img');
+      im.src = img;
+      im.alt = '';
+      im.loading = 'lazy';
+      im.decoding = 'async';
+      im.onerror = function () { thumb.textContent = ''; thumb.appendChild(placeholderIcon()); };
+      thumb.appendChild(im);
+    } else {
+      thumb.appendChild(placeholderIcon());
+    }
+    main.appendChild(thumb);
+
+    var info = el('div', 'info');
+    info.appendChild(el('h2', 'title', item.title || '오늘의 특가'));
+    if (item.point) info.appendChild(el('p', 'point', item.point));
+
+    var priceRow = el('div', 'price-row');
+    var hasPrice = item.price !== null && item.price !== undefined && item.price !== '';
+    if (item.discount) {
+      var dTxt = String(item.discount);
+      priceRow.appendChild(el('span', 'discount', /%$/.test(dTxt) ? dTxt : dTxt + '%'));
+    }
+    if (hasPrice) {
+      var price = el('span', 'price');
+      var raw = won(item.price);
+      var num = raw.replace(/원$/, '');
+      price.appendChild(document.createTextNode(num));
+      price.appendChild(el('small', null, '원'));
+      priceRow.appendChild(price);
+    }
+    if (item.original_price) {
+      priceRow.appendChild(el('s', 'was', won(item.original_price)));
+    }
+    if (priceRow.childNodes.length) info.appendChild(priceRow);
+    if (item.badge) info.appendChild(el('span', 'chip', item.badge));
+    main.appendChild(info);
+    li.appendChild(main);
+
+    var a = el('a', 'cta');
+    a.href = safeUrl(item.url);
+    a.target = '_blank';
+    a.rel = 'sponsored nofollow noopener';
+    a.appendChild(document.createTextNode(item.cta_label || '특가 보러가기'));
+    a.appendChild(el('span', 'arrow', '→'));
+    li.appendChild(a);
+
+    return li;
+  }
+
+  function buildSoonCard(idx) {
+    var li = el('li', 'card is-soon');
+    var top = el('div', 'card-top');
+    top.appendChild(el('span', 'badge badge-soon', '준비 중'));
+    top.appendChild(el('span', 'num', String(idx + 1).padStart(2, '0')));
+    li.appendChild(top);
+
+    var main = el('div', 'card-main');
+    var thumb = el('div', 'thumb');
+    thumb.appendChild(placeholderIcon());
+    main.appendChild(thumb);
+
+    var info = el('div', 'info');
+    info.appendChild(el('h2', 'title', '오늘의 특가 ' + (idx + 1)));
+    info.appendChild(el('p', 'point', '쿠팡 · 토스쇼핑 핫딜을 선별해 이 자리에 올립니다.'));
+    main.appendChild(info);
+    li.appendChild(main);
+
+    var btn = el('button', 'cta', '준비 중');
+    btn.type = 'button';
+    btn.disabled = true;
+    li.appendChild(btn);
+    return li;
+  }
+
+  function render(data) {
+    var items = (data && Array.isArray(data.items)) ? data.items.slice(0, SLOT_COUNT) : [];
+    var frag = document.createDocumentFragment();
+    var liveCount = 0;
+    for (var i = 0; i < SLOT_COUNT; i++) {
+      var it = items[i];
+      var isLive = it && it.status !== 'coming_soon' && it.status !== 'soon' && safeUrl(it.url);
+      if (isLive) {
+        frag.appendChild(buildLiveCard(it, i));
+        liveCount++;
+      } else {
+        frag.appendChild(buildSoonCard(i));
+      }
+    }
+    dealsEl.textContent = '';
+    dealsEl.appendChild(frag);
+    dealsEl.setAttribute('aria-busy', 'false');
+
+    var dTxt = formatDate(data && data.date);
+    var tTxt = formatTime(data && data.updated_at);
+    if (dTxt) dateEl.textContent = dTxt + (tTxt ? ' · ' + tTxt : '');
+
+    if (data && data.notice) subEl.textContent = data.notice;
+    if (liveCount > 0) countEl.textContent = String(liveCount);
+  }
+
+  function load() {
+    fetch('./deals.json?ts=' + Date.now(), { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        errEl.hidden = true;
+        render(data);
+      })
+      .catch(function () {
+        errEl.hidden = false;
+        dateEl.textContent = '';
+        dealsEl.setAttribute('aria-busy', 'false');
+      });
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>
