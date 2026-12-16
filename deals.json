@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "updated_at": "2026-12-16T17:56:08+09:00",
+  "updated_at": "2026-12-16T17:56:38+09:00",
   "notice": "오늘의 특가는 쿠팡 로켓특가 4선. 매일 아침 새로 갱신됩니다.",
   "items": [
     {
@@ -8,12 +8,12 @@
       "status": "live",
       "mall": "coupang",
       "isRocket": true,
-      "badge": "역대급 특가 · 무배",
+      "badge": "가성비 특가 · 무배",
       "title": "슈퍼비 그린플로럴 캡슐세제 100개입",
-      "point": "모락셀라균 케어 중성세제 대용량",
-      "original_price": 18930,
+      "point": "타사 100개입 시세(8,500원~) 대비 저렴",
+      "original_price": 8500,
       "price": 5990,
-      "discount": "68%↓",
+      "discount": "30%↓",
       "unit_price": "개당 59원",
       "image": "https://ads-partners.coupang.com/image1/O5mfB7kJSvGTb6wZO4acloT7hIEvNuB1eyGQMptup5qgvbZ0rZRTOaBpS2cSoq7iGTev9RuftPQrYqPnd8O2fmI8J5udKN-nuDd3YSkW2mu929XXs0k5XCa0Yubr_tnVp1iGkqx4ZsdCPtKO0GQDHLDpdXkxoDMo0e_EzM3LLkaipXqZlg0WvBHp-Iz2EJbCbjkNECDapLnV8fV_iQRTroMBRTgq7t1M3gjYkZbkrDrGwmaNwtrlwDxZS2fOshywwgxuOpcc9Lnga1Z5ieB2o10eOuLKyz80hQv0rAjQR-URPWbSIR1bBNVhFNRrUPHnFXD8-nubaTTVa4XozLZ7wqwleenHJcTKXWf1sf1J1jb3UXyfFecl91ouRUsFfopx4K1cedhIoDbkS1fcnuuDdM0_9-G0kH772mC-Pt9NUss5SrvkIMhVvnjQpYOklF4meJwi-zAmw7jQAyg1HoPrhT1s1CzP48HFpDOQGGYnw3Fg3Ynyuz8pATgf4aOw_Q_nMWXEw26yTgqUrpvgUB-jqLUdGTp2Dart",
       "url": "https://link.coupang.com/a/jwEf9k3yeG"
@@ -56,9 +56,9 @@
       "badge": "리뷰 1,250+ · 무배",
       "title": "릴리플라 데일리 머리끈 24p",
       "point": "별점 4.9 무봉제 고탄력 생활템",
-      "original_price": 4900,
+      "original_price": null,
       "price": 3280,
-      "discount": "33%↓",
+      "discount": null,
       "unit_price": "개당 137원",
       "image": "https://ads-partners.coupang.com/image1/4hKELOk5qE5PdbfL4tCy1cFtXCX5J-PCM8D4mt54QZVT7QqRHlnKQCw8CQWlMyTOLPum68XgF5aa6H3dYscndT0XQUJzDvU06GJV486JLZKNWizpeGQVfHiMLiTIAh2NAPGP8xgoMl54_PGjFtZJqBV7A44DLimC1pG8iBtI2rldPwGarbCQsLneoDzdct833twylGWzDYC9JO_oZTwrcPZagOBBWnw7DOPszljqH8bn44qekzeW5ru9r6WjzkqERfhABC-aSramnuTcscZyrbsHkDxQk2bG37Mz6h9ODQqtcJTBmhbQEznbsjRhrk9SvQ7LwRIoq9KM_eaMPSEEVJrBBwohYZxuuzNfa601ayCT09GwWlNK76TDanWk9cjfwAYUX5JS3dCjrD-YFOhoNwJq1ATUvJui1augSiOrmaQ9QusWj82_SaxK53gLd3vR_lkgqVkgfltP4RJ8KrsfKR8qW6HAO2URNu1Q7Z0RHt6cz2ysMXlgMJoMmHEqqaYaD9EOhA==",
       "url": "https://link.coupang.com/a/jwEf9rjkom"
