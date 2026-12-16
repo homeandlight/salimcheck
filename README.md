@@ -13,16 +13,19 @@
 {
   "date": "2026-12-16",
   "updated_at": "2026-12-16T08:00:00+09:00",
-  "notice": "매일 아침 새로 갱신됩니다. 쿠팡 · 토스쇼핑 핫딜만 골라 담았어요.",
+  "notice": "오늘의 특가는 쿠팡 로켓특가 4선. 매일 아침 새로 갱신됩니다.",
   "items": [
     {
       "status": "live",
       "mall": "coupang",
+      "isRocket": true,
       "title": "상품명",
       "point": "핵심 포인트 한 줄",
-      "price": 12900,
-      "original_price": 18900,
-      "discount": 32,
+      "original_price": 18930,
+      "price": 5990,
+      "discount": "68%↓",
+      "unit_price": "개당 59원",
+      "badge": "역대급 특가 · 무배",
       "image": "https://... (선택. 없으면 비우기)",
       "url": "https://link.coupang.com/...",
       "cta_label": "특가 보러가기 (선택)"
@@ -31,9 +34,10 @@
 }
 ```
 
-- `items`는 최대 5개까지만 표시됩니다. 비어 있거나 `status`가 `coming_soon`이면 `준비 중` 카드로 표시됩니다.
-- `mall` 값: `coupang` (배지 `쿠팡`) / `toss` 또는 `tossshop` (배지 `토스쇼핑`).
-- `price`·`original_price`는 숫자(원), `discount`는 숫자(퍼센트) 또는 `"32%"` 문자열.
+- 카드에는 `평균가(original_price, 취소선) → 특가(price) [할인율 discount]` + `개당 단가(unit_price)` 배지 + `badge` 칩으로 표시됩니다.
+- `items`는 최대 5개까지 표시됩니다. `status`가 `coming_soon`이거나 `url`이 없으면 빈 자리는 표시하지 않고, 살아 있는 특가가 하나도 없을 때만 `준비 중` 5칸이 나옵니다.
+- `mall` 값: `coupang` (배지 `쿠팡 로켓특가` — `isRocket: true`가 아니면 `쿠팡`) / `toss` 또는 `tossshop` (배지 `토스쇼핑`).
+- `price`·`original_price`는 숫자(원), `discount`는 `"68%↓"` 같은 문자열(숫자만 넣으면 `%↓`가 붙습니다), `unit_price`·`badge`는 문자열.
 - `url`은 `http://` 또는 `https://` 제휴 링크만 허용됩니다.
 - `date`는 `YYYY-MM-DD` (Asia/Seoul 기준).
 
