@@ -1,10 +1,90 @@
 {
   "date": "2026-12-17",
-  "updated_at": "2026-12-17T19:44:57+09:00",
+  "updated_at": "2026-12-17T21:13:08+09:00",
   "notice": "링크만 뿌리는 방이 아닙니다. 하루 3번(09·13·21시), 한 번에 5개씩 검증한 특가만 올립니다.",
   "items": [
     {
       "slot": 1,
+      "status": "live",
+      "mall": "coupang",
+      "isRocket": true,
+      "badge": "역대 최저가 · 67일 기록 최저",
+      "title": "세타필 베이비 데일리 로션",
+      "point": "평균 12,063원 대비 26% 저렴 · 67일 기록 최저가 (최고 13,500원)",
+      "original_price": 12063,
+      "price": 8920,
+      "discount": "26%↓",
+      "unit_price": "",
+      "image": "https://img2c.coupangcdn.com/image/retail/images/4015727893534-22bb65af-b241-4be3-8f86-5004c5cc47af.jpg",
+      "url": "https://link.coupang.com/a/jyxvtjGRMW",
+      "category": "육아·리빙"
+    },
+    {
+      "slot": 2,
+      "status": "live",
+      "mall": "coupang",
+      "isRocket": true,
+      "badge": "역대 최저가 · 평균가 대비 44%↓",
+      "title": "SENSARTE 세라믹 프라이팬 ( IH인덕션 사용 가능) 26 cm",
+      "point": "평균 43,745원 대비 44% 저렴 · 45일 기록 최저가 (최고 46,000원)",
+      "original_price": 43745,
+      "price": 24570,
+      "discount": "44%↓",
+      "unit_price": "",
+      "image": "https://img3c.coupangcdn.com/image/vendor_inventory/0e27/a046ceaec5a22d0c223e2c2bff58b662221d19db23232886b9af9d034b9f.jpg",
+      "url": "https://link.coupang.com/a/jyxvtoxgEC",
+      "category": "육아·리빙"
+    },
+    {
+      "slot": 3,
+      "status": "live",
+      "mall": "coupang",
+      "isRocket": true,
+      "badge": "역대 최저가 · 34일 기록 최저",
+      "title": "유한락스 유한양행 폼스프레이 욕실용 세정제",
+      "point": "평균 11,187원 대비 20% 저렴 · 34일 기록 최저가 (최고 12,100원)",
+      "original_price": 11187,
+      "price": 8900,
+      "discount": "20%↓",
+      "unit_price": "",
+      "image": "https://image7.coupangcdn.com/image/retail/images/2026/09/14/13/7/4855e272-334e-4b8e-8f59-ffa8cdd1abec.png",
+      "url": "https://link.coupang.com/a/jyxvtujsZg",
+      "category": "생활·세제"
+    },
+    {
+      "slot": 4,
+      "status": "live",
+      "mall": "coupang",
+      "isRocket": true,
+      "badge": "역대 최저가 · 33일 기록 최저",
+      "title": "마미픽 눈 깜짝 야채탈수기 음식 짤순이 2세대 초강력 스프링 나물 두부 오이지 물기제거",
+      "point": "평균 14,518원 대비 26% 저렴 · 33일 기록 최저가 (최고 14,900원)",
+      "original_price": 14518,
+      "price": 10700,
+      "discount": "26%↓",
+      "unit_price": "",
+      "image": "https://image1.coupangcdn.com/image/vendor_inventory/9b2e/abddfa1376aa2d7ddf37ee5ab1e79f5da6a671adcbddde099269fa324e2c.jpg",
+      "url": "https://link.coupang.com/a/jyxvtzAo4y",
+      "category": "육아·리빙"
+    },
+    {
+      "slot": 5,
+      "status": "live",
+      "mall": "coupang",
+      "isRocket": true,
+      "badge": "역대 최저가 · 로켓프레시",
+      "title": "다향 1등급 훈제 오리 슬라이스",
+      "point": "평균 12,932원 대비 23% 저렴 · 40일 기록 최저가 (최고 15,030원)",
+      "original_price": 12932,
+      "price": 9980,
+      "discount": "23%↓",
+      "unit_price": "",
+      "image": "https://img3a.coupangcdn.com/image/retail/images/5458851699897-3ce4e405-5f06-408a-952b-e424a0a534a1.jpg",
+      "url": "https://link.coupang.com/a/jyxvtCKd1E",
+      "category": "식품·음료"
+    },
+    {
+      "slot": 6,
       "status": "live",
       "mall": "coupang",
       "isRocket": true,
@@ -20,7 +100,7 @@
       "category": "식품·음료"
     },
     {
-      "slot": 2,
+      "slot": 7,
       "status": "live",
       "mall": "coupang",
       "isRocket": true,
@@ -36,7 +116,7 @@
       "category": "생활·세제"
     },
     {
-      "slot": 3,
+      "slot": 8,
       "status": "live",
       "mall": "coupang",
       "isRocket": true,
@@ -52,7 +132,7 @@
       "category": "육아·리빙"
     },
     {
-      "slot": 4,
+      "slot": 9,
       "status": "live",
       "mall": "coupang",
       "isRocket": true,
@@ -68,7 +148,7 @@
       "category": "식품·음료"
     },
     {
-      "slot": 5,
+      "slot": 10,
       "status": "live",
       "mall": "coupang",
       "isRocket": true,
@@ -84,7 +164,7 @@
       "category": "생활·세제"
     },
     {
-      "slot": 6,
+      "slot": 11,
       "status": "live",
       "mall": "coupang",
       "isRocket": true,
@@ -100,7 +180,7 @@
       "category": "육아·리빙"
     },
     {
-      "slot": 7,
+      "slot": 12,
       "status": "live",
       "mall": "coupang",
       "isRocket": true,
@@ -116,7 +196,7 @@
       "category": "육아·리빙"
     },
     {
-      "slot": 8,
+      "slot": 13,
       "status": "live",
       "mall": "coupang",
       "isRocket": true,
@@ -132,7 +212,7 @@
       "category": "생활·세제"
     },
     {
-      "slot": 9,
+      "slot": 14,
       "status": "live",
       "mall": "coupang",
       "isRocket": true,
@@ -148,7 +228,7 @@
       "category": "패션·잡화"
     },
     {
-      "slot": 10,
+      "slot": 15,
       "status": "live",
       "mall": "coupang",
       "isRocket": true,
