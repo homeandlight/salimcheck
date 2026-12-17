@@ -93,4 +93,5 @@ var CONFIG = {
 | `deals.json` | 특가 데이터 |
 | `favicon.svg` / `favicon-32.png` / `apple-touch-icon.png` | 아이콘 |
 | `og-image.png` / `logo.png` | 공유 미리보기·로고 이미지 |
+| `og-card.html` | OG 이미지 원본 소스 (1200×630). 카피를 바꾸면 이 파일을 고쳐 `og-image.png`를 다시 캡처합니다. |
 | `.nojekyll` | GitHub Pages Jekyll 처리 생략 |
