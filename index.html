@@ -226,7 +226,7 @@ button{font:inherit;color:inherit}
   letter-spacing:-.005em;
 }
 .hero-stamp b{color:#3A3D43;font-weight:800;font-variant-numeric:tabular-nums}
-.hero-stamp .sep{color:var(--line-strong)}
+.hero-stamp .sep{color:#B9B1A3}
 .hero-stamp .nowrap{white-space:nowrap}
 .pulse{
   flex:none;
@@ -409,6 +409,7 @@ button{font:inherit;color:inherit}
   align-items:center;
 }
 .thumb{
+  position:relative;
   flex:none;
   width:74px;
   height:74px;
@@ -421,7 +422,17 @@ button{font:inherit;color:inherit}
   justify-content:center;
   color:#C4BCAE;
 }
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  opacity:0;
+  transition:opacity .4s ease;
+}
+.thumb img.in{opacity:1}
 .thumb svg{width:24px;height:24px}
 .info{min-width:0;flex:1}
 .title{
@@ -1094,6 +1105,7 @@ footer{margin-top:20px}
 
     var main = el('div', 'card-main');
     var thumb = el('div', 'thumb');
+    thumb.appendChild(placeholderIcon());
     var img = safeUrl(item.image);
     if (img) {
       var im = document.createElement('img');
@@ -1101,10 +1113,10 @@ footer{margin-top:20px}
       im.alt = '';
       im.loading = 'lazy';
       im.decoding = 'async';
-      im.onerror = function () { thumb.textContent = ''; thumb.appendChild(placeholderIcon()); };
+      im.onload = function () { im.classList.add('in'); };
+      im.onerror = function () { if (im.parentNode) im.parentNode.removeChild(im); };
+      if (im.complete && im.naturalWidth > 0) im.classList.add('in');
       thumb.appendChild(im);
-    } else {
-      thumb.appendChild(placeholderIcon());
     }
     main.appendChild(thumb);
 
