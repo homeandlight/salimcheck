@@ -705,7 +705,10 @@ button{font:inherit;color:inherit}
   padding-top:1px;
 }
 
-/* ── 하단 ────────────────────────── */
+/* ── 카톡 입장 버튼 (히어로 아래 + 푸터) ── */
+.kakao-top{margin:12px 0 0}
+.kakao-top[hidden]{display:none}
+.kakao-top:not([hidden]) + .stick-sentinel{margin-top:8px}
 footer{margin-top:20px}
 .kakao-slot{display:grid;gap:9px;margin-bottom:10px}
 .kakao-slot[hidden]{display:none}
@@ -713,25 +716,31 @@ footer{margin-top:20px}
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:8px;
+  gap:6px;
   width:100%;
-  min-height:52px;
-  padding:12px 16px;
+  min-height:54px;
+  padding:12px 10px;
   border:0;
   border-radius:14px;
   background:#FEE500;
   color:#1B1B1B;
-  font-size:15px;
+  font-size:13.5px;
   font-weight:800;
-  letter-spacing:-.015em;
+  letter-spacing:-.03em;
+  white-space:nowrap;
   text-decoration:none;
   box-shadow:0 2px 4px rgba(20,22,26,.06), 0 10px 24px -12px rgba(190,160,0,.55);
   -webkit-tap-highlight-color:transparent;
   touch-action:manipulation;
   transition:transform .22s var(--ease-out), filter .22s ease;
 }
-.kakao-cta svg{width:19px;height:19px;flex:none}
+.kakao-cta svg{width:18px;height:18px;flex:none}
+.kakao-cta .k-sub{color:#1B1B1B;font-weight:800}
 .kakao-cta:active{transform:scale(.975);filter:brightness(.96)}
+@media (max-width:359px){
+  .kakao-cta{font-size:12.5px;gap:5px;padding:12px 8px}
+  .kakao-cta svg{width:16px;height:16px}
+}
 .threads{
   display:flex;
   align-items:center;
@@ -895,6 +904,9 @@ footer{margin-top:20px}
         <span id="verified-text">가격 확인 시각 불러오는 중…</span>
       </p>
     </section>
+
+    <!-- 히어로 바로 아래 카톡 입장 버튼 (CONFIG.kakaoOpenChat 값이 있을 때만 표시) -->
+    <div class="kakao-top" id="kakao-top" hidden></div>
 
     <div class="stick-sentinel" id="stick-sentinel" aria-hidden="true"></div>
     <div class="filters-wrap" id="filters-wrap">
@@ -1368,30 +1380,46 @@ footer{margin-top:20px}
     renderList();
   }
 
-  /* ── 하단 링크 자리 (값이 있을 때만 표시) ── */
+  /* ── 카톡 오픈채팅 버튼 (위·아래 같은 모양) ── */
+  function kakaoCta() {
+    var kakao = safeUrl(CONFIG.kakaoOpenChat);
+    if (!kakao) return null;
+    var a = el('a', 'kakao-cta');
+    a.href = kakao;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    var ksvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    ksvg.setAttribute('viewBox', '0 0 24 24');
+    ksvg.setAttribute('fill', 'currentColor');
+    ksvg.setAttribute('aria-hidden', 'true');
+    var kp = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    kp.setAttribute('d', 'M12 3.2c-4.7 0-8.5 3.1-8.5 6.9 0 2.4 1.6 4.5 4 5.7l-.8 2.6c-.1.3.2.5.5.4l3-1.4c.6.1 1.2.2 1.8.2 4.7 0 8.5-3.1 8.5-6.9S16.7 3.2 12 3.2Z');
+    ksvg.appendChild(kp);
+    a.appendChild(ksvg);
+    a.appendChild(document.createTextNode('5년 차 셀러 베스트 핫딜'));
+    a.appendChild(el('span', 'k-sub', '· 실시간 참여하기'));
+    return a;
+  }
+
+  /* ── 링크 자리 (값이 있을 때만 표시) ── */
   function buildContact() {
     var slot = document.getElementById('kakao-slot');
-    if (!slot) return;
+    var top = document.getElementById('kakao-top');
     var made = 0;
 
-    var kakao = safeUrl(CONFIG.kakaoOpenChat);
-    if (kakao) {
-      var a = el('a', 'kakao-cta');
-      a.href = kakao;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      var ksvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      ksvg.setAttribute('viewBox', '0 0 24 24');
-      ksvg.setAttribute('fill', 'currentColor');
-      ksvg.setAttribute('aria-hidden', 'true');
-      var kp = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      kp.setAttribute('d', 'M12 3.2c-4.7 0-8.5 3.1-8.5 6.9 0 2.4 1.6 4.5 4 5.7l-.8 2.6c-.1.3.2.5.5.4l3-1.4c.6.1 1.2.2 1.8.2 4.7 0 8.5-3.1 8.5-6.9S16.7 3.2 12 3.2Z');
-      ksvg.appendChild(kp);
-      a.appendChild(ksvg);
-      a.appendChild(document.createTextNode('카톡으로 하루 3번 특가 받기'));
-      slot.appendChild(a);
-      made++;
+    var ctaTop = kakaoCta();
+    var ctaBottom = kakaoCta();
+    if (ctaTop) {
+      if (top) {
+        top.appendChild(ctaTop);
+        top.hidden = false;
+      }
+      if (slot) {
+        slot.appendChild(ctaBottom);
+        made++;
+      }
     }
+    if (!slot) return;
 
     var mail = String(CONFIG.contactEmail || '').trim();
     if (mail) {
