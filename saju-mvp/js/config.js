@@ -1,0 +1,11 @@
+/* 사이트 설정 — 14일 수요 검증용 */
+window.SAJU_CONFIG = {
+  version: '1.0.0',
+  // 익명 클릭 카운터 (abacus.jasoncameron.dev, CORS 허용 · 개인정보 미포함)
+  counterBase: 'https://abacus.jasoncameron.dev',
+  ns: 'saju-mvp-2026',
+  keys: { preview: 'preview', buyClick: 'buy_click' },
+  // 선택: 정식 오픈 후 결제 링크(토스페이먼츠 등)를 붙이면 여기에 URL을 넣는다.
+  checkoutUrl: '',
+  supportEmail: ''
+};
