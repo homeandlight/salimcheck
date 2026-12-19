@@ -36,7 +36,7 @@
 
   <div class="stat-grid">
     <div class="stat"><div class="k">전체 맛보기 열람</div><div class="v" id="remotePreview">–</div><div class="s">무료 5쪽 맛보기 계산 · 세션당 1회</div></div>
-    <div class="stat"><div class="k">전체 구매 의사 클릭</div><div class="v" id="remoteBuy">–</div><div class="s">“100쪽 전체 리포트 받기 (29,000원)” 클릭</div></div>
+    <div class="stat"><div class="k">전체 구매 의사 클릭</div><div class="v" id="remoteBuy">–</div><div class="s">“100쪽 전체 리포트 받기 (5,900원)” 버튼 클릭 · 정가 19,900원 → <b>70% 할인</b></div></div>
     <div class="stat"><div class="k">이 브라우저 · 맛보기</div><div class="v" id="localPreview">0</div><div class="s">localStorage 기록</div></div>
     <div class="stat"><div class="k">이 브라우저 · 구매 클릭</div><div class="v" id="localBuy">0</div><div class="s">localStorage 기록</div></div>
   </div>
@@ -60,7 +60,7 @@
   </div>
   <pre id="dump" style="display:none;background:#fffdf8;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px;white-space:pre-wrap;"></pre>
 
-  <footer class="site-foot"><p>운명팔자 사주 · 익명 통계 전용 페이지</p></footer>
+  <footer class="site-foot"><p>운명팔자 사주 · 익명 통계 전용 페이지</p><p class="biz-info">상호: 홈앤라이트 | 대표: 김상민 | 사업자등록번호: 121-35-31011 | 통신판매업신고: 2025-대구중구-0099 | 문의: <a href="mailto:sangmin05170@gmail.com">sangmin05170@gmail.com</a></p></footer>
 </div>
 
 <script src="js/config.js"></script>
@@ -80,7 +80,8 @@
     document.getElementById('localPreview').textContent = s.preview_opens || 0;
     document.getElementById('localBuy').textContent = s.buy_clicks || 0;
     const ev = (s.events || []).slice().reverse().slice(0, 30).map(function(e){
-      return '<div class="evt"><span class="pill ' + (e.type === 'buy_click' ? 'buy' : '') + '">' + (e.type === 'buy_click' ? '구매 의사 클릭' : '맛보기 열람') + '</span><span style="flex:1;color:#6f6a5e;">' + (e.category ? e.category : (e.lunar ? '음력' : '')) + '</span><span style="color:#8a857a;">' + (e.t || '').replace('T',' ').slice(0,16) + '</span></div>';
+      const label = e.type === 'buy_click' ? '구매 의사 클릭' : (e.type === 'order_submit' ? '신청서 제출' : '맛보기 열람');
+      return '<div class="evt"><span class="pill ' + ((e.type === 'buy_click' || e.type === 'order_submit') ? 'buy' : '') + '">' + label + '</span><span style="flex:1;color:#6f6a5e;">' + (e.category ? e.category : (e.lunar ? '음력' : '')) + '</span><span style="color:#8a857a;">' + (e.t || '').replace('T',' ').slice(0,16) + '</span></div>';
     }).join('');
     document.getElementById('events').innerHTML = ev || '<div style="font-size:13px;color:#8a857a;">아직 이 브라우저에 기록된 이벤트가 없습니다.</div>';
   }

@@ -275,7 +275,10 @@
       toc: toc, toc_intro: toc[0] || null, toc_numbered: toc.slice(1),
       category: cat, category_key: categoryKey, concern: concern || '', preview_paragraph: previewParagraph,
       cover_summary: coverSummary, reading_guide: readingGuide, disclaimer: C.disclaimer,
-      cta: { price: '29,000원', pages: '100쪽', label: '100쪽 전체 리포트 받기 (29,000원)', note: '정식 오픈 전 구매 의사만 미리 받고 있습니다. 실제 결제는 오픈 후 안내드립니다.' }
+      cta: { price: '5,900원', price_regular: '19,900원', discount: '70% 할인', sale_name: '런칭 기념 특별가', pages: '100쪽',
+        label: '100쪽 전체 리포트 받기 (5,900원)',
+        note: '입금 계좌: 카카오뱅크 3333-33-2349286 (예금주: 홈앤라이트(김상민)). 계좌이체 입금 후 입금자명·이메일로 신청합니다.',
+        bank: '카카오뱅크', account: '3333-33-2349286', holder: '홈앤라이트(김상민)' }
     };
   }
 

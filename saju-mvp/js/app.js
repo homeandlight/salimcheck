@@ -3,6 +3,7 @@
   'use strict';
   const CFG = window.SAJU_CONFIG || {};
   const $ = function (id) { return document.getElementById(id); };
+  const current = { result: null, report: null };  // 마지막 계산 결과·리포트 (100쪽 주문서 작성용)
   const esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
   // ---------- 로컬 통계 (익명) ----------
@@ -142,6 +143,8 @@
 
   // ---------- 결과 렌더 ----------
   function renderResult(result, r) {
+    current.result = result;
+    current.report = r;
     $('birthLine').textContent = r.birth_line;
     $('resultMeta').textContent = '계산 완료 · ' + (r.category ? r.category.title : '') + ' 맞춤 미리보기';
     const html = [page1(r), page2(r), page3(r), page4(r), page5(r)].join('');
@@ -271,6 +274,7 @@
     const intro = r.toc_intro;
     const toc = r.toc_numbered.map(tocCard).join('');
     const introHtml = intro ? ('<div class="toc-intro"><b>' + esc(intro.no) + '</b><span>' + esc(intro.title) + ' — ' + intro.sections.map(function (s) { return esc(s.title); }).join(' · ') + '</span><span class="pp">p' + intro.start + '–' + intro.end + ' · ' + intro.pages + '쪽</span></div>') : '';
+    const cta = r.cta || {};
     return '' +
       '<article class="pagecard" data-page="5">' +
       '<div class="phead"><span class="pt">100쪽 전체 리포트 목차 · 01~10</span><span class="pn">05 / 05</span></div>' +
@@ -279,20 +283,261 @@
       introHtml +
       '<div class="toc-grid">' + toc + '</div>' +
       '<div class="qa-preview"><div class="q">08 내 고민 1:1 맞춤 답변 미리보기 — <b>' + esc(r.category.title) + '</b>' + (r.concern ? ' · “' + esc(r.concern) + '”' : '') + '</div><div class="a">' + esc(r.preview_paragraph) + '</div></div>' +
-      '<div class="cta-box"><div class="p1">100쪽 전체 리포트 받기 (' + r.cta.price + ')</div><div class="p2">' + esc(r.cta.note) + '<br>08 내 고민 1:1 맞춤 답변 12쪽 · 09 2027년 월별 운세 &amp; 날짜별 행동 지침 12쪽 · 10 실천 팁 6쪽까지 모두 들어 있습니다.</div>' +
-      '<button type="button" class="btn btn-gold" id="buyBtn">' + esc(r.cta.label) + ' →</button><div class="price-note">지금은 결제 없이 ‘구매 의사’만 기록합니다 · 개인정보 저장 없음</div></div>' +
+      '<div class="cta-box">' +
+      '<div class="cta-flag">' + esc(cta.sale_name || '런칭 기념 특별가') + '</div>' +
+      '<div class="p1">100쪽 전체 리포트 받기</div>' +
+      '<div class="cta-price"><s class="price-was">정가 ' + esc(cta.price_regular || '19,900원') + '</s>' +
+      '<span class="disc-badge">' + esc(cta.discount || '70% 할인') + '</span>' +
+      '<b class="price-now">' + esc(cta.price || '5,900원') + '</b></div>' +
+      '<div class="p2">' + esc(cta.note || '') + '<br>08 내 고민 1:1 맞춤 답변 12쪽 · 09 2027년 월별 운세 &amp; 날짜별 행동 지침 12쪽 · 10 실천 팁 6쪽까지 모두 들어 있습니다.</div>' +
+      '<button type="button" class="btn btn-gold" id="buyBtn">' + esc(cta.label || '100쪽 전체 리포트 받기 (5,900원)') + ' →</button>' +
+      '<div class="price-note">계좌이체 입금 후 입금자명·이메일로 신청 · 개인정보는 주문 접수에만 사용</div>' +
+      '</div>' +
       '</div></article>';
   }
 
-  // ---------- 구매 의사 클릭 ----------
+  // ---------- 계좌이체 주문 모달 ----------
+  // 가격·계좌·수신 이메일은 config.js 에서 읽는다(없으면 아래 기본값).
+  const orderCfg = CFG.bankTransfer || {};
+  const priceCfg = CFG.price || {};
+  const ORDER = {
+    bankName: orderCfg.bankName || '카카오뱅크',
+    accountNumber: orderCfg.accountNumber || '3333-33-2349286',
+    accountHolder: orderCfg.accountHolder || '홈앤라이트(김상민)',
+    priceRegular: priceCfg.regular || '19,900원',
+    priceSale: priceCfg.sale || '5,900원',
+    discountLabel: priceCfg.discountLabel || '70% 할인',
+    saleName: priceCfg.saleName || '런칭 기념 특별가',
+    email: CFG.orderEmail || 'sangmin05170@gmail.com'
+  };
+  (function syncOrderConfigToDom() {
+    const setTxt = function (id, txt) { const el = $(id); if (el) el.textContent = txt; };
+    setTxt('orderSaleName', ORDER.saleName);
+    setTxt('orderPriceRegular', '정가 ' + ORDER.priceRegular);
+    setTxt('orderDiscount', ORDER.discountLabel);
+    setTxt('orderPriceSale', ORDER.priceSale);
+    setTxt('orderBankName', ORDER.bankName);
+    setTxt('orderAccountNumber', ORDER.accountNumber);
+    setTxt('orderAccountHolder', ORDER.accountHolder);
+    setTxt('orderAmount', ORDER.priceSale);
+  })();
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function kstNow() { return new Date(Date.now() + 9 * 3600 * 1000); }  // UTC 필드로 KST 벽시계를 읽는다
+  function kstDateStamp(d) { return d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()); }
+  function kstDateTimeText(d) {
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) + ' ' +
+      pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) + ' KST';
+  }
+  function makeOrderNo() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let s = '';
+    try {
+      const arr = new Uint32Array(4);
+      window.crypto.getRandomValues(arr);
+      for (let i = 0; i < 4; i++) s += chars[arr[i] % chars.length];
+    } catch (e) {
+      for (let i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return 'UP-' + kstDateStamp(kstNow()) + '-' + s;
+  }
+
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function flashBtn(btn, text, ms) {
+    if (!btn) return;
+    if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+    btn.textContent = text;
+    btn.classList.add('done');
+    clearTimeout(btn._flashT);
+    btn._flashT = setTimeout(function () { btn.textContent = btn.dataset.label; btn.classList.remove('done'); }, ms || 2400);
+  }
+
+  const buyModal = $('buyModal');
+  function openOrderModal() {
+    const fb = $('copyFb');
+    if (fb) { fb.textContent = ''; fb.classList.remove('show'); }
+    const oe = $('orderErr');
+    if (oe) { oe.classList.remove('show'); oe.textContent = ''; }
+    $('orderStep2').hidden = true;
+    $('orderStep1').hidden = false;
+    // 메인 폼에 적어 둔 이메일이 있으면 신청 이메일 칸에 미리 채운다.
+    const em = $('email') ? $('email').value.trim() : '';
+    if (em && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) && !$('orderEmail').value.trim()) $('orderEmail').value = em;
+    buyModal.classList.add('show');
+    document.body.classList.add('modal-open');
+  }
+  function closeOrderModal() {
+    buyModal.classList.remove('show');
+    document.body.classList.remove('modal-open');
+  }
+
+  // 구매 의사(모달 열림) 익명 카운트 — 이메일·생년월일·고민 등 개인정보는 절대 보내지 않는다.
   function onBuyClick() {
     trackLocal('buy_click', {});
     trackRemote(CFG.keys.buyClick);
-    $('buyModal').classList.add('show');
+    openOrderModal();
   }
-  $('buyModalClose').addEventListener('click', function () { $('buyModal').classList.remove('show'); });
-  $('buyModal').addEventListener('click', function (e) { if (e.target === $('buyModal')) $('buyModal').classList.remove('show'); });
+  $('buyModalClose').addEventListener('click', closeOrderModal);
+  $('orderCloseBtn').addEventListener('click', closeOrderModal);
+  buyModal.addEventListener('click', function (e) { if (e.target === buyModal) closeOrderModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && buyModal.classList.contains('show')) closeOrderModal(); });
+
+  // 계좌번호 원클릭 복사
+  $('copyAccountBtn').addEventListener('click', function () {
+    copyText(ORDER.accountNumber).then(function (ok) {
+      const fb = $('copyFb');
+      if (ok) {
+        fb.textContent = '✓ 계좌번호가 복사되었습니다 — ' + ORDER.bankName + ' ' + ORDER.accountNumber;
+        fb.classList.add('show');
+        flashBtn($('copyAccountBtn'), '✓ 계좌번호 복사 완료');
+      } else {
+        fb.textContent = '복사에 실패했습니다. 계좌번호(' + ORDER.accountNumber + ')를 길게 눌러 직접 복사해 주세요.';
+        fb.classList.add('show');
+      }
+    });
+  });
+
+  function birthSummary(res) {
+    const inp = (res && res.input) || {};
+    const parts = [];
+    if (res && res.solar_date) {
+      parts.push(res.solar_date.replace(/-/g, '.') + (inp.time_known ? ' ' + pad2(inp.hour) + ':' + pad2(inp.minute) : ' 시간 모름'));
+    }
+    parts.push(inp.calendar === 'lunar' ? (inp.leap_month ? '음력 윤달' : '음력') : '양력');
+    parts.push(inp.gender === 'male' ? '남성' : '여성');
+    if (inp.region) parts.push('출생지 ' + inp.region);
+    return parts.join(' · ');
+  }
+
+  function buildOrderSummary(order) {
+    const r = current.report || {};
+    const res = current.result || null;
+    const eight = ((r.pillars || []).filter(function (p) { return !p.empty; }).map(function (p) { return p.ganzhi; }).join(' ') || '-');
+    const lines = [
+      '[운명팔자 사주 100쪽 리포트 신청서]',
+      '접수번호: ' + order.no,
+      '신청일시: ' + order.tsText,
+      '입금액: ' + order.amount + ' (' + ORDER.saleName + ' · 정가 ' + ORDER.priceRegular + ' · ' + ORDER.discountLabel + ')',
+      '입금 계좌: ' + ORDER.bankName + ' ' + ORDER.accountNumber + ' (예금주: ' + ORDER.accountHolder + ')',
+      '입금자명: ' + order.depositor,
+      '현금영수증 휴대폰: ' + (order.phone || '없음'),
+      '리포트 받을 이메일: ' + order.email,
+      '생년월일시: ' + birthSummary(res),
+      '사주 8글자: ' + eight,
+      '고민 분야: ' + ((r.category && r.category.title) || '-'),
+      '한 줄 고민: ' + (r.concern || '없음')
+    ];
+    return lines.join('\n');
+  }
+  function buildMailtoHref(orderNo, summary) {
+    const subject = '[운명팔자 사주] 100쪽 리포트 신청서 (' + orderNo + ')';
+    return 'mailto:' + ORDER.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(summary);
+  }
+
+  // config.js 에 orderWebhookUrl 이 비어 있으면 아무 것도 전송하지 않는다.
+  function sendOrderToWebhook(payload) {
+    const url = CFG.orderWebhookUrl;
+    if (!url) return Promise.resolve({ configured: false, ok: false });
+    try {
+      return fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+        .then(function (res) { return { configured: true, ok: res.ok, status: res.status }; })
+        .catch(function () { return { configured: true, ok: false, status: 0 }; });
+    } catch (e) { return Promise.resolve({ configured: true, ok: false, status: 0 }); }
+  }
+
+  $('orderForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    const errBox = $('orderErr');
+    errBox.classList.remove('show'); errBox.textContent = '';
+    function oerr(msg) { errBox.textContent = msg; errBox.classList.add('show'); errBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+
+    if (!current.result || !current.report) return oerr('먼저 위에서 무료 5쪽 맛보기를 계산해 주세요.');
+    const email = $('orderEmail').value.trim();
+    const depositor = $('orderDepositor').value.trim();
+    const phoneRaw = $('orderPhone').value.trim();
+    if (!email) return oerr('리포트 받으실 이메일 주소를 입력해 주세요.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return oerr('이메일 주소 형식이 올바르지 않습니다. (예: name@kakao.com)');
+    if (!depositor) return oerr('입금자명을 입력해 주세요.');
+    if (depositor.length > 30) return oerr('입금자명은 30자 이내로 입력해 주세요.');
+    let phone = '';
+    if (phoneRaw) {
+      const digits = phoneRaw.replace(/\D/g, '');
+      if (digits.length < 10 || digits.length > 11) return oerr('현금영수증 휴대폰 번호는 숫자 10~11자리로 입력해 주세요. (선택 입력)');
+      phone = digits.length === 11
+        ? digits.slice(0, 3) + '-' + digits.slice(3, 7) + '-' + digits.slice(7)
+        : digits.slice(0, 3) + '-' + digits.slice(3, 6) + '-' + digits.slice(6);
+    }
+
+    const nowK = kstNow();
+    const order = { no: makeOrderNo(), tsText: kstDateTimeText(nowK), email: email, depositor: depositor, phone: phone, amount: ORDER.priceSale };
+    const summary = buildOrderSummary(order);
+    $('orderNo').textContent = order.no;
+    $('orderSummary').textContent = summary;
+    $('mailOrderBtn').setAttribute('href', buildMailtoHref(order.no, summary));
+    $('orderDoneNote').textContent = '입금 확인 후 100쪽 리포트(PDF)를 위 이메일로 보내 드립니다. 접수번호를 문의하실 때 알려 주세요.';
+    $('orderCopyFb').textContent = ''; $('orderCopyFb').classList.remove('show');
+    $('orderStep1').hidden = true;
+    $('orderStep2').hidden = false;
+    const modalBody = buyModal.querySelector('.modal');
+    if (modalBody) modalBody.scrollTop = 0;
+
+    // 로컬 익명 기록(분야만). 원격 익명 카운터에는 buy_click 1회만(모달 열림 시) 기록되며, 어떤 개인정보도 보내지 않는다.
+    trackLocal('order_submit', { category: (current.report.category && current.report.category_key) || '' });
+
+    const r = current.report || {};
+    const eight = ((r.pillars || []).filter(function (p) { return !p.empty; }).map(function (p) { return p.ganzhi; }).join(' ') || '');
+    const payload = {
+      type: 'saju_order', no: order.no, ts: order.tsText,
+      email: order.email, depositor: order.depositor, phone: order.phone || '',
+      amount: ORDER.priceSale, amount_regular: ORDER.priceRegular, discount: ORDER.discountLabel, sale_name: ORDER.saleName,
+      bank: ORDER.bankName, account: ORDER.accountNumber, holder: ORDER.accountHolder,
+      birth_line: birthSummary(current.result), saju8: eight,
+      category: (r.category && r.category.title) || '', concern: r.concern || '',
+      summary: summary
+    };
+    sendOrderToWebhook(payload).then(function (res) {
+      if (res.configured && res.ok) {
+        $('orderDoneNote').textContent = '주문서가 자동으로 접수되었습니다. 입금 확인 후 100쪽 리포트(PDF)를 위 이메일로 보내 드립니다. 접수번호: ' + order.no;
+      } else if (res.configured && !res.ok) {
+        $('orderDoneNote').textContent = '자동 접수에 실패했습니다. [주문서 내용 복사]로 내용을 복사해 ' + ORDER.email + ' 으로 보내 주세요.';
+      }
+    });
+  });
+
+  $('copyOrderBtn').addEventListener('click', function () {
+    const txt = $('orderSummary').textContent || '';
+    copyText(txt).then(function (ok) {
+      const fb = $('orderCopyFb');
+      fb.textContent = ok
+        ? '✓ 주문서 내용이 복사되었습니다. 이메일·카카오톡으로 ' + ORDER.email + ' 에게 보내 주세요.'
+        : '복사에 실패했습니다. 주문서 내용을 길게 눌러 직접 복사해 주세요.';
+      fb.classList.add('show');
+      if (ok) flashBtn($('copyOrderBtn'), '✓ 주문서 복사 완료');
+    });
+  });
 
   // 디버그/통계용으로 노출
-  window.SajuApp = { loadStats: loadStats, trackLocal: trackLocal };
+  window.SajuApp = { loadStats: loadStats, trackLocal: trackLocal, openOrderModal: openOrderModal, closeOrderModal: closeOrderModal, ORDER: ORDER };
 })();
