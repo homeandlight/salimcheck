@@ -92,8 +92,10 @@
       document.getElementById('remotePreview').textContent = p === null ? '오류' : p;
       document.getElementById('remoteBuy').textContent = b === null ? '오류' : b;
       if (p !== null && b !== null) {
-        const rate = p > 0 ? (b / p * 100).toFixed(1) : '0.0';
-        document.getElementById('convLine').textContent = '맛보기 ' + p + '명 · 구매 의사 클릭 ' + b + '건 · 클릭률 ' + rate + '%';
+        const base = CFG.baseline || {preview:0, buy_click:0};
+        const np = Math.max(0, p - (base.preview || 0)), nb = Math.max(0, b - (base.buy_click || 0));
+        const rate = np > 0 ? (nb / np * 100).toFixed(1) : '0.0';
+        document.getElementById('convLine').textContent = '검증 순증: 맛보기 ' + np + '명 · 구매 의사 클릭 ' + nb + '건 · 클릭률 ' + rate + '% (전체 누적 ' + p + ' / ' + b + ', 구축·테스트 기준값 맛보기 ' + (base.preview||0) + ' · 클릭 ' + (base.buy_click||0) + ' 제외)';
       } else {
         document.getElementById('convLine').textContent = '카운터 서버에 연결하지 못했습니다 (오프라인일 수 있음).';
       }
