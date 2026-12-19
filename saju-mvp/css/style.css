@@ -1,4 +1,4 @@
-/* 만세력 리포트 — 웹 MVP 스타일 (크림/한지 톤 + 딥네이비/골드) */
+/* 운명팔자 사주 — 웹 MVP 스타일 (크림/한지 톤 + 딥네이비/골드) */
 :root {
   --paper: #F7F2E8;
   --paper-2: #fffdf8;
@@ -238,9 +238,9 @@ ul.bullets li::before { content: ''; position: absolute; left: 0; top: 8px; widt
 .month-table td.line { font-size: 12.3px; line-height: 1.45; }
 .mt-scroll { overflow-x: auto; }
 @media (max-width: 560px) {
-  .month-table thead th:nth-child(4), .month-table thead th:nth-child(5),
-  .month-table tbody td:nth-child(4), .month-table tbody td:nth-child(5) { display: none; }
-  .month-table td.j { font-size: 10px; }
+  .month-table thead th:nth-child(2), .month-table tbody td:nth-child(2) { display: none; }
+  .month-table td.line { font-size: 11.5px; }
+  .month-table td.m { width: 34px; }
 }
 .half-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 @media (max-width: 560px) { .half-grid { grid-template-columns: 1fr; } }
@@ -296,3 +296,29 @@ ul.bullets li::before { content: ''; position: absolute; left: 0; top: 8px; widt
   .pagecard .phead { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ---------- 운명팔자 리뉴얼 추가 요소 ---------- */
+.sublbl { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+.toc-preview-card .sub b { color: var(--gold); }
+.toc-item.hot { border-color: #c9a967; background: #fbf3df; }
+.toc-item .tt em { font-style: normal; color: var(--gold); font-size: 10.5px; font-weight: 800; margin-left: 4px; white-space: nowrap; }
+.toc-item .sl { font-size: 10px; color: var(--muted-2); line-height: 1.45; margin-top: 3px; }
+.toc-intro { display: flex; align-items: baseline; gap: 8px; background: var(--ink); color: #e8e2d3; padding: 9px 12px; border-radius: 8px; margin-top: 10px; font-size: 12px; line-height: 1.5; }
+.toc-intro b { color: var(--gold-2); letter-spacing: 0.04em; white-space: nowrap; }
+.toc-intro .pp { margin-left: auto; color: var(--gold-2); font-weight: 700; white-space: nowrap; }
+@media (max-width: 560px) { .toc-intro { flex-wrap: wrap; } .toc-intro .pp { margin-left: 0; } }
+.weapon-band { margin-top: 10px; background: #fbf3df; border: 1px solid #d9b96b; border-left: 4px solid var(--gold); border-radius: 10px; padding: 10px 13px; }
+.weapon-band .lab { font-size: 11px; letter-spacing: 0.1em; color: #8a5a1d; font-weight: 800; margin-bottom: 3px; }
+.weapon-band .txt { font-size: 14px; line-height: 1.6; color: var(--ink-2); font-weight: 600; }
+.tg-item .nm { font-size: 11px; line-height: 1.25; }
+.tg-item .sub { font-size: 10px; color: var(--gold); font-weight: 700; margin-top: 1px; }
+table.manse .hidden-cell .hitem { white-space: nowrap; }
+.dw-item .gz2 small { display: block; font-family: var(--sans); font-size: 10px; color: var(--muted-2); font-weight: 600; line-height: 1.2; }
+.month-table td.sig { text-align: center; white-space: nowrap; }
+.sig { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
+.sig.move { background: #f3e2b8; color: #7a5620; }
+.sig.check { background: #f4dbd2; color: #8c3a26; }
+.sig.charge { background: #e4eadf; color: #4a5a3a; }
+.guide-band { margin-top: 12px; background: var(--ink); color: #e8e2d3; border-radius: 12px; padding: 11px 13px; }
+.guide-band .lab { display: block; font-size: 11px; letter-spacing: 0.14em; color: var(--gold-2); font-weight: 700; margin-bottom: 3px; }
+.guide-band .txt { font-size: 12.8px; line-height: 1.6; }

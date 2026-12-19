@@ -1,25 +1,32 @@
-# 만세력 리포트 — 사주팔자 5쪽 맛보기 (14일 수요 검증 MVP)
+# 운명팔자 사주 — 무료 5쪽 사주 맛보기 (정적 웹사이트)
 
-생년월일시만 입력하면 24절기·진태양시를 규칙으로 계산한 **사주팔자 만세력 8글자**, 오행 분포,
-일간 기질, 2027년 열두 달 흐름, **5쪽 맛보기 리포트**를 바로 보여 주는 정적 웹사이트입니다.
+생년월일시만 입력하면 24절기·진태양시를 규칙으로 계산한 **내 사주 8글자**, 다섯 기운 분포,
+타고난 성격과 강점, 돈이 모이는 구조, 잘 맞는 일, 2027년 열두 달 흐름을 **쉬운 말**로 풀어 주는
+**운명팔자 100쪽 리포트**의 무료 5쪽 맛보기 사이트입니다.
 
-- 주소: https://homeandlight.github.io/saju-mvp/
-- 개인정보 안내: https://homeandlight.github.io/saju-mvp/privacy.html
-- 운영 통계(익명): https://homeandlight.github.io/saju-mvp/stats.html
+- 임시 공개 주소: https://homeandlight.github.io/salimcheck/saju-mvp/
+- 개인정보 안내: https://homeandlight.github.io/salimcheck/saju-mvp/privacy.html
+- 운영 통계(익명): https://homeandlight.github.io/salimcheck/saju-mvp/stats.html
 
-## 이 MVP에 대해
+## 이 사이트에 대해
 
 - **결제·회원가입 없음.** 14일 동안 무료 맛보기 열람 수와 "100쪽 전체 리포트 받기(29,000원)" 구매 의사 클릭 수만 익명으로 셉니다.
 - **계산은 브라우저 안에서만** 이루어지며, 입력값(생년월일시·성별·고민)은 서버로 전송·저장되지 않습니다. 이름은 받지 않습니다.
-- 만세력 계산은 LLM이 아니라 규칙 엔진(24절기 KST 시각 + JDN 60갑자 + 진태양시(경도·균시차) + 음력 변환)이 수행합니다.
+- 계산은 AI 언어모델이 아니라 규칙 엔진(24절기 KST 시각 + JDN 60갑자 + 진태양시(경도·균시차) + 음력 변환)이 수행합니다.
 - 해석 문구는 전통 명리학에 기반한 참고용 자기 성찰 콘텐츠이며, 의료·법률·투자 판단을 대신하지 않습니다.
 
 ## 구성
 
-- `index.html` — 입력 폼 + 만세력 결과 + 5쪽 맛보기 미리보기 + 구매 의사 버튼
-- `js/saju_engine.js` — 만세력 계산 엔진 (절기·60갑자·십성·12운성·대운·음력 변환)
+- `index.html` — 01~10 목차 미리보기 + 입력 폼 + 사주 8글자 결과 + 쉬운 5쪽 맛보기 + 구매 의사 버튼
+- `js/saju_engine.js` — 사주 8글자 계산 엔진 (절기·60갑자·십성·12운성·대운·음력 변환, 내부 계산용)
 - `js/jieqi_data.js` — 24절기 KST 시각 표 (1900~2100)
 - `js/korean_lunar_data.js` — 한국 음력 표 (1000~2050)
-- `js/interpret.js`, `js/content_data.js`, `js/toc_data.js` — 해석 문구 팩·100쪽 목차 데이터
+- `js/interpret.js`, `js/content_data.js`, `js/toc_data.js` — 쉬운 말 해석 문구 팩 · 100쪽 목차(01~10) 데이터
+- `css/style.css` — 크림/한지 톤 + 딥네이비/골드 스타일
 - `privacy.html` — 개인정보 수집·이용 및 국외 AI 처리위탁 안내
 - `stats.html` — 익명 열람/구매의사 클릭 통계
+- `js/config.js` — 익명 카운터(abacus) 네임스페이스·기준값·(오픈 후) 결제 링크 설정
+
+## 단독 저장소로 옮길 때
+
+이 폴더의 내용을 그대로 새 저장소(`unmyeongpalja` 등) 루트에 푸시하고 GitHub Pages 를 `main` / root 로 설정하면 됩니다.
