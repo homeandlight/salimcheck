@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "updated_at": "2026-12-19T09:07:23+09:00",
+  "updated_at": "2026-12-19T13:08:38+09:00",
   "notice": "링크만 뿌리는 방이 아닙니다. 하루 3번(09·13·21시), 한 번에 5개씩 검증한 특가만 올립니다.",
   "items": [
     {
@@ -104,15 +104,15 @@
       "status": "live",
       "mall": "coupang",
       "isRocket": true,
-      "badge": "기록 28일 중 최저가 · 23%↓",
-      "title": "피지 모락셀라 냄새제거 세탁세제 코튼향",
-      "point": "평균 15,408원 대비 23% 저렴 · 28일 기록 최저가 (최고 15,950원)",
-      "original_price": 15408,
-      "price": 11800,
-      "discount": "23%↓",
+      "badge": "기록 21일 중 최저가 · 37%↓",
+      "title": "깔끔하손 탄탄 니트릴 고무장갑 더질긴",
+      "point": "평균 15,614원 대비 37% 저렴 · 21일 기록 최저가 (최고 17,900원)",
+      "original_price": 15614,
+      "price": 9900,
+      "discount": "37%↓",
       "unit_price": "",
-      "image": "https://image7.coupangcdn.com/image/retail/images/2026/04/06/16/1/1b23d043-ce1e-46e9-b7af-f803a16c6132.jpg",
-      "url": "https://link.coupang.com/a/jA1tK3OCWa",
+      "image": "https://img5c.coupangcdn.com/image/vendor_inventory/0f58/059adcd893fbb567f9fd9803393917f1c739ff4653aa7724a57453217e19.png",
+      "url": "https://link.coupang.com/a/jBiG1tRGYT",
       "category": "생활·세제"
     },
     {
